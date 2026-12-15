@@ -7,8 +7,9 @@
   "scripts": {
     "generate:words": "tsx src/script.ts",
     "postinstall": "npm run generate:words",
-    "dev": "tsx watch src/server.ts",
-    "start": "node --loader tsx src/server.ts"
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "pnpm run build && node dist/index.js"
   },
   "keywords": [],
   "author": "",
