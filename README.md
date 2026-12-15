@@ -1,38 +1,89 @@
-# Wordle Web App
+# Wordle
 
-## Overview
+A responsive word game built with React, TypeScript, Vite, Tailwind CSS, and an
+Express API. Choose a word length from 3 to 8 letters and solve the word in six
+guesses. Light and dark themes are available, and game statistics are saved in
+the browser.
 
-Wordle is a word-based game app that challenges users to find a five-letter word in six attempts or less. After each guess, the app provides feedback in the form of colored tiles, indicating which letters are correct and in the correct position.
+## Repository layout
 
-## Features
+```text
+api/
+  src/
+    features/       Feature-owned routes and handlers
+    shared/         API configuration, auth, middleware, and HTTP helpers
+frontend/
+  src/
+    app/            TanStack Router, Query, and app shell
+    routes/         File-based TanStack Router route definitions
+    features/       Game, home, instructions, and statistics
+    shared/         Reusable UI, theme, and environment utilities
+```
 
-- **Daily Word**: A new five-letter word is generated every day, providing a fresh challenge for users.
-- **Six Attempts**: Users have six chances to guess the daily word, with feedback provided after each attempt.
-- **Colored Tiles**: Correct letters in the correct position are highlighted in green, while correct letters in incorrect positions are highlighted in yellow.
-- **Incorrect Letters**: Letters that are not in the daily word are highlighted in gray.
-<!-- * **Statistics**: Users can view their win/loss record and average number of attempts per game. -->
+## Setup
 
-## Technical Details
+Requires Node.js and pnpm. Install each application:
 
-- **Frontend**: Built using React.js, allowing for a seamless user experience across Browser.
-- **Backend**: Powered by a Node.js server, utilizing a MongoDB database to store user statistics and daily words.
-- **Word Generation**: Daily words are generated using a combination of natural language processing and machine learning algorithms.
+```sh
+pnpm --dir api install
+pnpm --dir frontend install
+```
 
-## Getting Started
+Create `api/.env` with:
 
-1. Clone the repository: `git clone https://github.com/Dikshit673/wordle-app.git`
-2. Install dependencies: `pnpm install`
-3. Start the app: `pnpm run dev`
+```dotenv
+NODE_ENV=development
+PORT=5000
+CLIENT_URL=http://localhost:5173
+WORD_SECRET=replace-with-a-local-word-secret
+HMAC_SECRET=replace-with-a-local-hmac-secret
+JWT_SECRET=replace-with-a-local-jwt-secret
+AUTH_COOKIE_NAME=wordle-session
+TRUSTED_CLIENT_ID=wordle-web
+```
 
-## Contributing
+Create `frontend/.env.local` with:
 
-Contributions are welcome! If you'd like to report a bug or suggest a feature, please open an issue on the GitHub repository.
+```dotenv
+VITE_API_URL=http://localhost:5000
+VITE_WORD_SECRET=replace-with-the-same-local-word-secret
+VITE_HMAC_SECRET=replace-with-the-same-local-hmac-secret
+```
 
-<!-- ## License
+The `VITE_` values are included in browser assets. The current client-side
+challenge decryption and HMAC flow is intended for casual play, not as a
+server-side security boundary. Do not use production secrets in a public
+frontend build.
 
-This project is licensed under the MIT License. See LICENSE.md for details. -->
+Generate the word dictionary if it has not already been generated:
 
-## Acknowledgments
+```sh
+pnpm --dir api run generate:words
+```
 
-- Special thanks to the React JS and Node JS communities for their support and resources.
-- Wordle App icon designed by [Sachin Kumar]().
+Run the API and frontend in separate terminals:
+
+```sh
+pnpm --dir api dev
+pnpm --dir frontend dev
+```
+
+The Vite development server proxies `/api` requests to `http://localhost:5000`.
+Set `API_PROXY_TARGET` if the API runs on a different local address.
+
+## API
+
+- `GET /api/v1/auth/init` initializes the HTTP-only session cookie and requires
+  `x-signature` and `x-timestamp` headers.
+- `GET /api/v1/word?length=5` returns an encrypted word challenge and hint for
+  a requested length from 3 through 8. It requires the session cookie.
+- Responses use `{ success, message, statusCode, data }`.
+
+## Validation
+
+```sh
+pnpm --dir frontend run build
+pnpm --dir frontend run lint
+pnpm --dir api exec eslint src
+pnpm --dir api exec tsc --noEmit -p tsconfig.json
+```
