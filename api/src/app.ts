@@ -9,7 +9,7 @@ import { baseRouter } from './features/base/base.router.js';
 import { wordRouter } from './features/words/word.router.js';
 import { env } from './shared/config/env.js';
 
-const { PORT, CLIENT_URL } = env;
+const { CLIENT_URL } = env;
 const limiter = rateLimit({
   windowMs: 60 * 1000,
   max: 20,
@@ -35,6 +35,4 @@ app.use(baseRouter);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/word', wordRouter);
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
-});
+export default app;
