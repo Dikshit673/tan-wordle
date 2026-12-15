@@ -1,4 +1,4 @@
-import { CookieOptions, Response } from 'express';
+import type { CookieOptions, Response } from 'express';
 
 import { env } from '../../shared/config/env.js';
 

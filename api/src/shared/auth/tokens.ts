@@ -1,4 +1,4 @@
-import jwt, { type JwtPayload, SignOptions } from 'jsonwebtoken';
+import jwt, { type JwtPayload, type SignOptions } from 'jsonwebtoken';
 
 import { env } from '../config/env.js';
 import type { User } from '../types/user.js';

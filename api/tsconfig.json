@@ -2,28 +2,37 @@
   "compilerOptions": {
     /* Language and Environment */
     "target": "ESNext",
-    // "baseUrl": ".",
+    "rootDir": "src",
+    "outDir": "dist",
+    "types": ["node"],
     "paths": {
       "@/*": ["./src/*"]
     },
-    "rootDir": "src",
-    "outDir": "dist",
 
     /* Modules */
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "verbatimModuleSyntax": true,
+
+    /* Interop */
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-    // "lib":["ES2023"],
 
     /* Type Checking */
     "strict": true,
-    "noImplicitAny": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+
+    /* Linting */
+    "erasableSyntaxOnly": true,
+    "noPropertyAccessFromIndexSignature": true,
+
+    /* Performance */
+    "skipLibCheck": true
   },
-  "exclude": ["node_modules", "dist"],
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
 }
