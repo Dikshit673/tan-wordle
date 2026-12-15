@@ -1,6 +1,7 @@
-import { User } from '@/types/user.js';
-import jwt, { SignOptions, type JwtPayload } from 'jsonwebtoken';
-import { EnvVars } from './EnvVars.js';
+import jwt, { type JwtPayload, SignOptions } from 'jsonwebtoken';
+
+import { env } from '../config/env.js';
+import type { User } from '../types/user.js';
 
 type JwtUserPayload = JwtPayload & User;
 
@@ -9,7 +10,7 @@ type JwtConfig = {
   options: SignOptions;
 };
 
-const { JWT_SECRET } = EnvVars;
+const { JWT_SECRET } = env;
 
 const JWT_CONFIG: JwtConfig = {
   secret: JWT_SECRET,

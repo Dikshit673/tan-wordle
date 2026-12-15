@@ -1,7 +1,8 @@
 import crypto from 'crypto';
-import { EnvVars } from './EnvVars.js';
 
-const { WORD_SECRET } = EnvVars;
+import { env } from '../../shared/config/env.js';
+
+const { WORD_SECRET } = env;
 
 // derive 32 byte key from secret
 function deriveKey(secret: string) {

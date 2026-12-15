@@ -1,6 +1,7 @@
 import { Response } from 'express';
+
+import { ApiError } from './ApiError.js';
 import { ApiResponse } from './ApiResponse.js';
-import { ApiError } from '../helpers/ApiError.js';
 
 export const sendApiResponse = <T = unknown>(
   res: Response,

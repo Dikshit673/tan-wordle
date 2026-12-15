@@ -1,10 +1,10 @@
-// middleware/hmacAuth.ts
-import { asyncHandler } from '@/helpers/asyncHandler.js';
-import { throwApiError } from '@/helpers/sendResponse.js';
-import { EnvVars } from '@/utils/EnvVars.js';
 import crypto from 'crypto';
 
-const { HMAC_SECRET } = EnvVars;
+import { env } from '../config/env.js';
+import { asyncHandler } from '../http/asyncHandler.js';
+import { throwApiError } from '../http/sendResponse.js';
+
+const { HMAC_SHARED_SECRET } = env;
 const MAX_AGE_MS = 3 * 10 * 1000;
 
 export const hmacAuth = asyncHandler(async (req, _, next) => {
@@ -21,7 +21,7 @@ export const hmacAuth = asyncHandler(async (req, _, next) => {
   if (Math.abs(now - Number(timestamp)) > MAX_AGE_MS)
     return throwApiError(401, 'Expired timestamp');
 
-  const secret = HMAC_SECRET;
+  const secret = HMAC_SHARED_SECRET;
   const body = JSON.stringify(req.body || {});
   const url = req.originalUrl || '';
   const msg = body + timestamp + url;

@@ -1,15 +1,15 @@
-import express from 'express';
-import path from 'path';
-import cors from 'cors';
-import rateLimit from 'express-rate-limit';
-
-import { EnvVars } from './utils/EnvVars.js';
-import { wordRouter } from './routers/word.router.js';
-import { baseRouter } from './routers/base.router.js';
-import { authRouter } from './routers/auth.router.js';
 import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import express from 'express';
+import { rateLimit } from 'express-rate-limit';
+import path from 'path';
 
-const { PORT, CLIENT_URL } = EnvVars;
+import { authRouter } from './features/auth/auth.router.js';
+import { baseRouter } from './features/base/base.router.js';
+import { wordRouter } from './features/words/word.router.js';
+import { env } from './shared/config/env.js';
+
+const { PORT, CLIENT_URL } = env;
 const limiter = rateLimit({
   windowMs: 60 * 1000,
   max: 20,

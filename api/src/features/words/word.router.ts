@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { getWord } from '@/controllers/word.controller.js';
-import { sessionAuth } from '@/middlewares/sessionAuth.js';
+
+import { sessionAuth } from '../../shared/middleware/sessionAuth.js';
+import { getWord } from './word.controller.js';
 
 const router = Router();
 

@@ -1,6 +1,7 @@
-import { sessionInit } from '@/controllers/auth.controller.js';
-import { hmacAuth } from '@/middlewares/hmacAuth.js';
 import { Router } from 'express';
+
+import { hmacAuth } from '../../shared/middleware/hmacAuth.js';
+import { sessionInit } from './auth.controller.js';
 
 const router = Router();
 

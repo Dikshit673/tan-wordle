@@ -1,15 +1,21 @@
-import { Response } from 'express';
-import { EnvVars } from './EnvVars.js';
+import { CookieOptions, Response } from 'express';
 
-const { IS_DEV, AUTH_COOKIE_NAME } = EnvVars;
-const IS_PROD = !IS_DEV;
+import { env } from '../../shared/config/env.js';
 
-const COOKIE_CONFIG = {
+type CookieConfig = {
+  name: string;
+  options: CookieOptions;
+};
+
+const { NODE_ENV, AUTH_COOKIE_NAME } = env;
+const IS_PROD = NODE_ENV === 'production';
+
+const COOKIE_CONFIG: CookieConfig = {
   name: AUTH_COOKIE_NAME,
   options: {
     httpOnly: true,
     secure: IS_PROD,
-    sameSite: (IS_PROD ? 'Strict' : 'Lax') as 'strict' | 'lax' | 'none',
+    sameSite: IS_PROD ? 'strict' : 'lax',
     maxAge: 60 * 60 * 1000,
   },
 };
