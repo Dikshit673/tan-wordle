@@ -5,7 +5,7 @@ import { asyncHandler } from '../http/asyncHandler.js';
 import { throwApiError } from '../http/sendResponse.js';
 
 const { HMAC_SHARED_SECRET } = env;
-const MAX_AGE_MS = 3 * 10 * 1000;
+const MAX_AGE_MS = 5 * 60 * 1000;
 
 export const hmacAuth = asyncHandler(async (req, _, next) => {
   const signature = req.headers['x-signature'] as string;
@@ -26,20 +26,14 @@ export const hmacAuth = asyncHandler(async (req, _, next) => {
   const url = req.originalUrl || '';
   const msg = body + timestamp + url;
 
-  console.log({ msg, secret, body, timestamp, url });
-
   const expectedHex = crypto
     .createHmac('sha256', secret)
     .update(msg)
     .digest('hex');
 
-  console.log({ providedHex: signature, expectedHex });
-
   // compare hex strings using timingSafeEqual
   const provided = Buffer.from(signature, 'hex');
   const expected = Buffer.from(expectedHex, 'hex');
-  console.log({ provided, expected });
-  console.log(!crypto.timingSafeEqual(provided, expected));
 
   if (
     provided.length !== expected.length ||

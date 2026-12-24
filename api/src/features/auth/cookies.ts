@@ -15,7 +15,7 @@ const COOKIE_CONFIG: CookieConfig = {
   options: {
     httpOnly: true,
     secure: IS_PROD,
-    sameSite: IS_PROD ? 'strict' : 'lax',
+    sameSite: IS_PROD ? 'none' : 'lax',
     maxAge: 60 * 60 * 1000,
   },
 };

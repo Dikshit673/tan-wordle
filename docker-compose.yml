@@ -1,0 +1,39 @@
+services:
+  api:
+    build:
+      context: ./api
+    environment:
+      NODE_ENV: production
+      PORT: "5000"
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:8080}
+      WORD_SECRET: ${DOCKER_WORD_SECRET:-docker-test-word-secret}
+      JWT_SECRET: ${JWT_SECRET:-docker-test-jwt-secret}
+      AUTH_COOKIE_NAME: wordle_session
+      TRUSTED_CLIENT_ID: ${TRUSTED_CLIENT_ID:-docker-test-client-id}
+      HMAC_SHARED_SECRET: ${DOCKER_HMAC_SHARED_SECRET:-docker-test-hmac-secret}
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:5000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5000}
+        VITE_HMAC_SHARED_SECRET: ${DOCKER_HMAC_SHARED_SECRET:-docker-test-hmac-secret}
+        VITE_WORD_SECRET: ${DOCKER_WORD_SECRET:-docker-test-word-secret}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "8080:80"

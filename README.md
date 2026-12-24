@@ -36,7 +36,7 @@ NODE_ENV=development
 PORT=5000
 CLIENT_URL=http://localhost:5173
 WORD_SECRET=replace-with-a-local-word-secret
-HMAC_SECRET=replace-with-a-local-hmac-secret
+HMAC_SHARED_SECRET=replace-with-a-local-hmac-secret
 JWT_SECRET=replace-with-a-local-jwt-secret
 AUTH_COOKIE_NAME=wordle-session
 TRUSTED_CLIENT_ID=wordle-web
@@ -47,7 +47,7 @@ Create `frontend/.env.local` with:
 ```dotenv
 VITE_API_URL=http://localhost:5000
 VITE_WORD_SECRET=replace-with-the-same-local-word-secret
-VITE_HMAC_SECRET=replace-with-the-same-local-hmac-secret
+VITE_HMAC_SHARED_SECRET=replace-with-the-same-local-hmac-secret
 ```
 
 The `VITE_` values are included in browser assets. The current client-side
@@ -70,6 +70,48 @@ pnpm --dir frontend dev
 
 The Vite development server proxies `/api` requests to `http://localhost:5000`.
 Set `API_PROXY_TARGET` if the API runs on a different local address.
+
+## Docker production test
+
+The Compose environment mirrors the production API settings, including
+`NODE_ENV=production`, CORS, HTTPS-ready session cookies, and a Vite production
+build:
+
+```sh
+docker compose up --build
+```
+
+Open `http://localhost:8080`. The API is available at
+`http://localhost:5000` and exposes its health check at `/health`.
+
+The Compose defaults are test-only values. To override them, copy
+`.env.docker.example` to `.env.docker`, edit it, and run:
+
+```sh
+docker compose --env-file .env.docker up --build
+```
+
+The Docker frontend uses `VITE_API_URL` at build time, just as Vercel does.
+The API and frontend secrets are supplied as build/runtime variables and must
+match.
+
+## Production
+
+Deploy the API and frontend as separate services. Set the API environment
+variables from `api/.env.example`, with `NODE_ENV=production` and
+`CLIENT_URL` set to the exact frontend origin (for example,
+`https://wordle.example.com`). Set the frontend build variables to the API
+origin and matching public secrets:
+
+```dotenv
+VITE_API_URL=https://api.example.com
+VITE_WORD_SECRET=<the API WORD_SECRET>
+VITE_HMAC_SHARED_SECRET=<the API HMAC_SHARED_SECRET>
+```
+
+The frontend and API must use HTTPS in production. The API sets its session
+cookie with `SameSite=None; Secure` so a frontend hosted on a different site
+can send it with credentialed requests.
 
 ## API
 
